@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
-const ROOMS := ["Living room", "Kitchen", "Bedroom", "Study"]
+const ROOMS := ["Living room", "Kitchen", "Bedroom", "Guest bedroom", "Study"]
+const UPPER_FLOOR_HEIGHT := 3.15
 var camera: Camera3D
 var ray: RayCast3D
 var overlay: Control
@@ -11,6 +12,8 @@ var crosshair: Label
 var visited: Dictionary = {}
 
 func _ready() -> void:
+	floor_snap_length = .24
+	safe_margin = .004
 	var capsule := CapsuleShape3D.new()
 	capsule.radius = .27
 	capsule.height = 1.72
@@ -61,7 +64,7 @@ func _physics_process(delta: float) -> void:
 	var walk := transform.basis * Vector3(direction.x, 0, direction.y).limit_length(1) * speed
 	velocity.x = walk.x
 	velocity.z = walk.z
-	velocity.y = -.5 if is_on_floor() else velocity.y - 18.0 * delta
+	velocity.y = 0.0 if is_on_floor() else velocity.y - 18.0 * delta
 	move_and_slide()
 
 	if overlay.visible:
@@ -78,11 +81,20 @@ func _physics_process(delta: float) -> void:
 
 func room_at(point: Vector3) -> String:
 	if absf(point.x) > 7 or absf(point.z) > 6:
-		return "Garden"
+		return "Back yard" if point.z > 6 else "Garden"
+	if point.y >= UPPER_FLOOR_HEIGHT - .05:
+		if absf(point.x) < 1.54:
+			return "Upstairs landing"
+		if point.x < 0:
+			return "Guest bedroom"
+		return "Study" if point.z < .65 else "Stair hall"
 	if absf(point.x) < 1.54:
 		return "Hallway"
-	var index := (1 if point.x > 0 else 0) + (2 if point.z > 0 else 0)
-	return ROOMS[index]
+	if point.x > 0 and point.z > 0:
+		return "Stair hall"
+	if point.x < 0 and point.z > 0:
+		return "Bedroom"
+	return "Kitchen" if point.x > 0 else "Living room"
 
 func key(primary: int, alternate: int) -> bool:
 	return Input.is_physical_key_pressed(primary) or Input.is_physical_key_pressed(alternate)
@@ -104,7 +116,7 @@ func build_ui() -> void:
 
 	var status := panel(root, Vector2(230, 76), Vector2(22, 22), Vector2.ZERO)
 	location = label(status, "Garden", Vector2(15, 8), 22, Color("#fff1d7"))
-	progress = label(status, "0 / 4 rooms explored", Vector2(15, 39), 15, Color("#c8dfd5"))
+	progress = label(status, "0 / %d rooms explored" % ROOMS.size(), Vector2(15, 39), 15, Color("#c8dfd5"))
 	var help := panel(root, Vector2(104, 35), Vector2(-126, -57), Vector2.ONE)
 	label(help, "Esc  Pause", Vector2(12, 6), 15, Color("#c8dfd5"))
 	var interaction := panel(root, Vector2(156, 38), Vector2(-78, 24), Vector2(.5, .5))
@@ -118,7 +130,7 @@ func build_ui() -> void:
 
 	overlay = panel(root, Vector2(492, 243), Vector2(-246, -121.5), Vector2(.5, .5))
 	label(overlay, "House Explorer", Vector2(26, 20), 38, Color("#fff1d7"))
-	label(overlay, "Explore the house and discover its four rooms.", Vector2(27, 77), 19, Color.WHITE)
+	label(overlay, "Explore both floors and discover five rooms.", Vector2(27, 77), 19, Color.WHITE)
 	label(overlay, "WASD or arrows to walk  ·  Mouse to look  ·  E for doors", Vector2(27, 118), 16, Color("#c8dfd5"))
 	label(overlay, "Shift to move faster  ·  Esc to pause", Vector2(27, 145), 16, Color("#c8dfd5"))
 	label(overlay, "Click or press Enter to explore", Vector2(27, 191), 20, Color("#f3c77c"))
