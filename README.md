@@ -1,6 +1,6 @@
 # House Explorer
 
-A first-person 3D exploration game built in Godot 4 with GDScript. Start in the front garden, open the front door, and explore the living room, kitchen, bedroom, and study. The HUD tracks the rooms you discover. You can keep exploring after finding all four.
+A first-person 3D exploration game built in Godot 4 with GDScript. Start in the front garden and discover five rooms across two floors. Take the stairs from the rear hall to the study and guest bedroom, or open the back door to step into the yard. The HUD tracks the rooms you discover.
 
 ## Play
 
@@ -19,8 +19,8 @@ A first-person 3D exploration game built in Godot 4 with GDScript. Start in the 
 
 ## Edit the house
 
-Open `house.tscn` in Godot and switch to the **3D** workspace. The scene tree groups furnishings by room and keeps the walls and floors under **Architecture**. Select a node and press **F** in the 3D viewport to frame it.
+Open `house.tscn` in Godot and switch to the **3D** workspace. The scene tree groups the ground-floor rooms, staircase, **Upper floor**, and **Garden** separately. Select a node and press **F** in the 3D viewport to frame it.
 
-Use the eye icon next to **Architecture → Roof and ceiling** to uncover the rooms from above. Turn it back on before saving if you want the roof visible in-game. When resizing a solid object's mesh, update its collision shape to match.
+Use the eye icon next to **Upper floor → Roof and ceiling** to look into the upstairs rooms, or hide **Upper floor** to inspect the ground floor from above. Restore visibility before saving if you want those parts to appear in-game. When resizing a solid object's mesh, update its collision shape to match.
 
-The project uses Godot's Compatibility renderer and has no external asset dependencies.
+The project uses Godot's Compatibility renderer. The brick, wood, plaster, and other surface textures are included in `textures/`.
