@@ -41,7 +41,7 @@ func _input(event: InputEvent) -> void:
 			ray.force_raycast_update()
 			var target := ray.get_collider()
 			if target and target.has_method("toggle"):
-				target.toggle(target.get_meta("doorway"), global_position)
+				target.toggle(global_position)
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed and overlay.visible:
 		set_capture(true)
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
