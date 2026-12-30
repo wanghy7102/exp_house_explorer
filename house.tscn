@@ -36,8 +36,17 @@ uv1_scale = Vector3(1.4, 0.7, 0.75)
 uv1_triplanar = true
 uv1_world_triplanar = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_4wfvm"]
-size = Vector3(15.24, 0.1524, 15.24)
+[sub_resource type="BoxMesh" id="BoxMesh_4wfvmWest"]
+size = Vector3(12.25296, 0.1524, 15.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4wfvmEast"]
+size = Vector3(0.06096, 0.1524, 15.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4wfvmRear"]
+size = Vector3(2.92608, 0.1524, 7.98576)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4wfvmFront"]
+size = Vector3(2.92608, 0.1524, 4.93776)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_c55dp"]
 size = Vector3(15.24, 0.1524, 15.24)
@@ -2163,7 +2172,7 @@ size = Vector3(0.09, 0.16, 0.034)
 size = Vector3(0.045720004, 0.027432002, 0.045720004)
 
 [sub_resource type="BoxMesh" id="BoxMesh_dvqcn"]
-size = Vector3(2.9260802, 0.009144, 2.31648)
+size = Vector3(2.92608, 0.1524, 2.31648)
 
 [sub_resource type="BoxMesh" id="BoxMesh_gh0tu"]
 size = Vector3(0.10972801, 0.252984, 0.115824)
@@ -3196,8 +3205,17 @@ size = Vector3(4.8768, 0.3048, 12.192)
 [sub_resource type="BoxShape3D" id="BoxShape3D_xadra"]
 size = Vector3(4.8768, 0.3048, 12.192)
 
-[sub_resource type="BoxMesh" id="BoxMesh_v0g5k"]
-size = Vector3(4.4196, 0.3048, 12.192)
+[sub_resource type="BoxMesh" id="BoxMesh_v0g5kWest"]
+size = Vector3(1.12776, 0.3048, 12.192)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v0g5kEast"]
+size = Vector3(0.06096, 0.3048, 12.192)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v0g5kRear"]
+size = Vector3(3.23088, 0.3048, 0.06096)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v0g5kFront"]
+size = Vector3(3.23088, 0.3048, 7.98576)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_14gs3"]
 size = Vector3(4.4196, 0.3048, 12.192)
@@ -4747,7 +4765,7 @@ size = Vector3(0.09, 0.16, 0.034)
 size = Vector3(0.045720004, 0.027432002, 0.045720004)
 
 [sub_resource type="BoxMesh" id="BoxMesh_6dkud"]
-size = Vector3(3.2308803, 0.009144, 4.1452804)
+size = Vector3(3.23088, 0.3048, 4.14528)
 
 [sub_resource type="BoxMesh" id="BoxMesh_bc5ix"]
 size = Vector3(0.10972801, 0.252984, 0.115824)
@@ -7142,10 +7160,28 @@ script = ExtResource("2_k3v7f")
 
 [node name="Shell" type="Node3D" parent="Ground floor" unique_id=1607155116]
 
-[node name="Oak floor" type="MeshInstance3D" parent="Ground floor/Shell" unique_id=2002927974]
+[node name="Oak floor" type="Node3D" parent="Ground floor/Shell" unique_id=2002927974]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0762, 0)
+
+[node name="West" type="MeshInstance3D" parent="Ground floor/Shell/Oak floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49352, 0, 0.0)
 material_override = SubResource("StandardMaterial3D_cgaom")
-mesh = SubResource("BoxMesh_4wfvm")
+mesh = SubResource("BoxMesh_4wfvmWest")
+
+[node name="East" type="MeshInstance3D" parent="Ground floor/Shell/Oak floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.58952, 0, 0.0)
+material_override = SubResource("StandardMaterial3D_cgaom")
+mesh = SubResource("BoxMesh_4wfvmEast")
+
+[node name="Rear" type="MeshInstance3D" parent="Ground floor/Shell/Oak floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.096, 0, -3.62712)
+material_override = SubResource("StandardMaterial3D_cgaom")
+mesh = SubResource("BoxMesh_4wfvmRear")
+
+[node name="Front" type="MeshInstance3D" parent="Ground floor/Shell/Oak floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.096, 0, 5.15112)
+material_override = SubResource("StandardMaterial3D_cgaom")
+mesh = SubResource("BoxMesh_4wfvmFront")
 
 [node name="Body" type="StaticBody3D" parent="Ground floor/Shell/Oak floor" unique_id=2062469827]
 
@@ -10928,7 +10964,7 @@ mesh = SubResource("BoxMesh_w5y48")
 [node name="Plumbing and finishes" type="Node3D" parent="Ground floor" unique_id=771467998]
 
 [node name="Porcelain floor" type="MeshInstance3D" parent="Ground floor/Plumbing and finishes" unique_id=2113683871]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.096, 0.0054864, 1.524)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.096, -0.0762, 1.524)
 material_override = SubResource("StandardMaterial3D_oj4nd")
 mesh = SubResource("BoxMesh_dvqcn")
 
@@ -12454,10 +12490,28 @@ mesh = SubResource("BoxMesh_54ky3")
 [node name="Shape" type="CollisionShape3D" parent="Upper floor/Deck/Deck/Body" unique_id=468901511]
 shape = SubResource("BoxShape3D_xadra")
 
-[node name="Deck2" type="MeshInstance3D" parent="Upper floor/Deck" unique_id=763245205]
+[node name="Deck2" type="Node3D" parent="Upper floor/Deck" unique_id=763245205]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4102, -0.1524, 1.524)
+
+[node name="West" type="MeshInstance3D" parent="Upper floor/Deck/Deck2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.64592, 0, 0.0)
 material_override = SubResource("StandardMaterial3D_cgaom")
-mesh = SubResource("BoxMesh_v0g5k")
+mesh = SubResource("BoxMesh_v0g5kWest")
+
+[node name="East" type="MeshInstance3D" parent="Upper floor/Deck/Deck2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.17932, 0, 0.0)
+material_override = SubResource("StandardMaterial3D_cgaom")
+mesh = SubResource("BoxMesh_v0g5kEast")
+
+[node name="Rear" type="MeshInstance3D" parent="Upper floor/Deck/Deck2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5334, 0, -6.06552)
+material_override = SubResource("StandardMaterial3D_cgaom")
+mesh = SubResource("BoxMesh_v0g5kRear")
+
+[node name="Front" type="MeshInstance3D" parent="Upper floor/Deck/Deck2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5334, 0, 2.10312)
+material_override = SubResource("StandardMaterial3D_cgaom")
+mesh = SubResource("BoxMesh_v0g5kFront")
 
 [node name="Body" type="StaticBody3D" parent="Upper floor/Deck/Deck2" unique_id=789935369]
 
@@ -15347,7 +15401,7 @@ mesh = SubResource("BoxMesh_byfm7")
 [node name="Plumbing and finishes" type="Node3D" parent="Upper floor" unique_id=363259646]
 
 [node name="Porcelain floor" type="MeshInstance3D" parent="Upper floor/Plumbing and finishes" unique_id=567990743]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9436, 0.0054864, -2.4384)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9436, -0.1524, -2.4384)
 material_override = SubResource("StandardMaterial3D_oj4nd")
 mesh = SubResource("BoxMesh_6dkud")
 
